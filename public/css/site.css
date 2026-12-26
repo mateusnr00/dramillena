@@ -831,3 +831,11 @@ html.menu-open .nav.nav.nav { color: var(--ivory); background: none; }
   .cases__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
 }
 .results__grid--3 .results__copy .link { grid-column: 1 / -1; justify-self: start; }
+/* Antes e depois com a foto inteira: a moldura segue o formato da foto */
+.ba { aspect-ratio: auto; }
+.ba > .ba__img:first-child { position: relative; inset: auto; display: block; height: auto; }
+.ba__img { object-position: center; }
+/* Procedimento sem foto: só texto */
+.proc:not(:has(.proc__media)) .proc__text { padding-top: var(--s-3); border-top: 1px solid var(--line-dark); }
+.results__grid, .cases__grid { align-items: start; }
+.results__case { align-self: start; }

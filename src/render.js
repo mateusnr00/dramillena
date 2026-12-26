@@ -4,7 +4,7 @@
 
 import { DEMO } from './defaults.js';
 
-const ASSET_VERSION = '19';
+const ASSET_VERSION = '20';
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => (
@@ -66,8 +66,8 @@ function ba({ before, after, alt, cls = '', eager = false, parallax = false }) {
   const load = eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   return `
     <div class="ba ${cls}" data-ba style="--pos:50%">
-      <img class="ba__img" src="${esc(b)}" alt="${esc(alt)}, antes" ${load} decoding="async" width="664" height="890"${parallax ? ' data-parallax="0.12"' : ''} />
-      <img class="ba__img ba__after" src="${esc(a)}" alt="${esc(alt)}, depois" ${load} decoding="async" width="664" height="890"${parallax ? ' data-parallax="0.12"' : ''} />
+      <img class="ba__img" src="${esc(b)}" alt="${esc(alt)}, antes" ${load} decoding="async"${parallax ? ' data-parallax="0.12"' : ''} />
+      <img class="ba__img ba__after" src="${esc(a)}" alt="${esc(alt)}, depois" ${load} decoding="async"${parallax ? ' data-parallax="0.12"' : ''} />
       <span class="ba__tag ba__tag--l" aria-hidden="true">Antes</span>
       <span class="ba__tag ba__tag--r" aria-hidden="true">Depois</span>
       <span class="ba__line" aria-hidden="true"><span class="ba__knob">${icon.left}${icon.right}</span></span>
@@ -240,9 +240,7 @@ function doutoraResumo(cfg) {
 // Composição usada quando o procedimento ainda não tem foto.
 function procVisual(it, i, size) {
   const foto = safeUrl(it.foto);
-  if (foto) return `<img src="${esc(foto)}" alt="" loading="lazy" decoding="async" />`;
-  const letter = esc((plain(it.title).trim()[0] || '·').toUpperCase());
-  return `<span class="proc__ph proc__ph--${i % 3}" aria-hidden="true"><b>${letter}</b><i></i></span>`;
+  return foto ? `<img src="${esc(foto)}" alt="" loading="lazy" decoding="async" />` : '';
 }
 
 // 3. Três procedimentos em destaque, em composição assimétrica.
@@ -265,7 +263,7 @@ function destaques(cfg) {
         const i = all.indexOf(it);
         return `
       <a class="proc proc--${n}" href="/procedimentos#${esc(slugOf(it, i))}" data-track="home_proc_${i}">
-        <span class="proc__media" data-reveal="img">${procVisual(it, i)}</span>
+        ${safeUrl(it.foto) ? `<span class="proc__media" data-reveal="img">${procVisual(it, i)}</span>` : ''}
         <span class="proc__text">
           <span class="proc__name">${esc(it.title)}</span>
           <span class="proc__desc">${esc(it.desc)}</span>
@@ -556,11 +554,9 @@ function espaco(cfg) {
   return `
 <section class="ch ch--dark space">
   <div class="wrap space__grid">
-    <div class="space__visual${fotos.length ? ' space__visual--photos' : ''}" data-reveal="img">
-      ${fotos.length
-        ? fotos.slice(0, 3).map(f => `<img src="${esc(f)}" alt="Consultório da ${esc(plain(cfg.settings.nome))}" loading="lazy" decoding="async" />`).join('')
-        : '<div class="room" aria-hidden="true"><span class="room__door"></span><span class="room__beam"></span><span class="room__floor"></span></div>'}
-    </div>
+    ${fotos.length ? `<div class="space__visual space__visual--photos" data-reveal="img">
+      ${fotos.slice(0, 3).map(f => `<img src="${esc(f)}" alt="Consultório da ${esc(plain(cfg.settings.nome))}" loading="lazy" decoding="async" />`).join('')}
+    </div>` : ''}
     <div class="space__copy">
       ${chap('O consultório')}
       <h2 class="t-display" data-reveal>${lines(e.title)}</h2>
