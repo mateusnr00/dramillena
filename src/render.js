@@ -2,9 +2,9 @@
 // Todo texto vindo do painel passa por esc() (ou fmt(), que escapa antes
 // de aplicar os marcadores *itálico* e |quebra).
 
-import { DEFAULT_CONFIG } from './defaults.js';
+import { DEMO } from './defaults.js';
 
-const ASSET_VERSION = '18';
+const ASSET_VERSION = '19';
 
 export function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => (
@@ -218,7 +218,7 @@ function doutoraResumo(cfg) {
   const m = cfg.millena;
   const s = cfg.settings;
   const foto = safeUrl(m.foto);
-  const creds = real(m.credentials, DEFAULT_CONFIG.millena.credentials).slice(0, 4);
+  const creds = real(m.credentials, DEMO.millena.credentials).slice(0, 4);
   return `
 <section class="ch ch--light intro" id="doutora">
   <div class="wrap intro__grid">
@@ -283,7 +283,8 @@ function destaques(cfg) {
 function resultados(cfg) {
   const g = cfg.galeria;
   if (g.ativo === false || g.ativo === 'false') return '';
-  const casos = list(g.items).filter(i => safeUrl(i.before) && safeUrl(i.after)).slice(0, 3);
+  const todos = list(g.items).filter(i => safeUrl(i.before) && safeUrl(i.after));
+  const casos = todos.slice(0, 3);
   if (!casos.length) return '';
   return `
 <section class="ch ch--light results" id="resultados">
@@ -293,6 +294,7 @@ function resultados(cfg) {
       <h2 class="t-display" data-reveal>${lines(g.title)}</h2>
       ${g.intro ? `<p class="t-body">${esc(g.intro)}</p>` : ''}
       ${g.disclaimer ? `<p class="results__note">${esc(g.disclaimer)}</p>` : ''}
+      ${todos.length > 3 ? `<a class="link" href="/doutora#resultados" data-track="home_resultados">Ver todos os resultados</a>` : ''}
     </div>
     ${casos.map(c => `
     <figure class="results__case">
@@ -457,7 +459,7 @@ function perfil(cfg) {
   const m = cfg.millena;
   const s = cfg.settings;
   const foto = safeUrl(m.foto);
-  const creds = real(m.credentials, DEFAULT_CONFIG.millena.credentials);
+  const creds = real(m.credentials, DEMO.millena.credentials);
   return `
 <section class="ch ch--dark pro">
   <figure class="pro__photo" data-reveal="img">
@@ -499,9 +501,9 @@ function filosofia(cfg) {
 function confianca(cfg) {
   const g = cfg.galeria;
   const d = cfg.depoimentos;
-  const trust = cfg.hero.mostrarIndicadores === true ? real(cfg.hero.trust, DEFAULT_CONFIG.hero.trust) : [];
-  const caso = null; // o antes e depois fica na página inicial
-  const quotes = d.ativo === true ? real(d.items, DEFAULT_CONFIG.depoimentos.items) : [];
+  const trust = cfg.hero.mostrarIndicadores === true ? real(cfg.hero.trust, DEMO.hero.trust) : [];
+  const casos = g.ativo === false || g.ativo === 'false' ? [] : list(g.items).filter(i => safeUrl(i.before) && safeUrl(i.after));
+  const quotes = d.ativo === true || d.ativo === 'true' ? list(d.items).filter(q => safeUrl(q.imagem) || plain(q.texto)) : [];
   const steps = list(cfg.processo && cfg.processo.steps);
   const faqItems = list(cfg.faq && cfg.faq.items);
   return `
@@ -512,21 +514,26 @@ function confianca(cfg) {
       <h2 class="trust__title">${esc(cfg.processo.title || 'Como funciona')}</h2>
       <ol class="steps">${steps.map(st => `<li><strong>${esc(st.title)}</strong><span>${esc(st.desc)}</span></li>`).join('')}</ol>
     </div>` : ''}
-    ${caso || quotes.length ? `<div class="trust__grid">
-      ${caso ? `<figure class="trust__case">
-        ${ba({ before: caso.before, after: caso.after, alt: plain(caso.titulo) || 'Caso' })}
-        <figcaption>${esc(caso.titulo)}${g.disclaimer ? `<span>${esc(g.disclaimer)}</span>` : ''}</figcaption>
-      </figure>` : ''}
-      ${quotes.length ? `<div class="voices">
-        <h2 class="voices__title">${esc(d.title)}</h2>
-        <div class="voices__rail" data-rail tabindex="0" aria-label="Depoimentos">
-          ${quotes.map((q, n) => `<figure class="voice"><blockquote>${esc(q.texto)}</blockquote><figcaption><strong>${esc(q.nome)}</strong><span>${esc(q.role)}</span><span class="voice__n">${n + 1} de ${quotes.length}</span></figcaption></figure>`).join('')}
-        </div>
-        ${quotes.length > 1 ? `<div class="voices__nav">
-          <button type="button" class="arrow" data-scroll="-1" aria-label="Depoimento anterior">${icon.left}</button>
-          <button type="button" class="arrow" data-scroll="1" aria-label="Próximo depoimento">${icon.right}</button>
-        </div>` : ''}
-      </div>` : ''}
+    ${casos.length ? `<div class="cases" id="resultados">
+      <h2 class="trust__title">${lines(g.title)}</h2>
+      ${g.intro ? `<p class="t-body cases__intro">${esc(g.intro)}</p>` : ''}
+      <div class="cases__grid">
+        ${casos.map((c, n) => `<figure class="results__case">${ba({ before: c.before, after: c.after, alt: plain(c.titulo) || 'Resultado ' + (n + 1) })}${c.titulo || c.categoria ? `<figcaption>${esc(c.titulo)}${c.categoria ? `<span>${esc(c.categoria)}</span>` : ''}</figcaption>` : ''}</figure>`).join('')}
+      </div>
+      ${g.disclaimer ? `<p class="results__note">${esc(g.disclaimer)}</p>` : ''}
+    </div>` : ''}
+    ${quotes.length ? `<div class="prints" id="depoimentos">
+      <h2 class="trust__title">${esc(d.title)}</h2>
+      <div class="prints__grid">
+        ${quotes.map(q => {
+          const img = safeUrl(q.imagem);
+          return `<figure class="print">
+          ${q.origem ? `<span class="print__tag">${esc(q.origem)}</span>` : ''}
+          ${img ? `<img src="${esc(img)}" alt="Depoimento de paciente${q.origem ? ' pelo ' + esc(q.origem) : ''}" loading="lazy" decoding="async" />` : `<blockquote>${esc(q.texto)}</blockquote>`}
+          ${q.nome ? `<figcaption><strong>${esc(q.nome)}</strong>${q.role ? `<span>${esc(q.role)}</span>` : ''}</figcaption>` : ''}
+        </figure>`;
+        }).join('')}
+      </div>
     </div>` : ''}
     ${faqItems.length ? `<div class="faq" id="duvidas">
       <h2 class="faq__title">${esc(cfg.faq.title)}</h2>
@@ -559,6 +566,8 @@ function espaco(cfg) {
       <h2 class="t-display" data-reveal>${lines(e.title)}</h2>
       ${e.texto ? `<p class="t-body">${esc(e.texto)}</p>` : ''}
       ${itens.length ? `<ul class="space__list">${itens.map(i => `<li>${esc(i)}</li>`).join('')}</ul>` : ''}
+      ${cfg.settings.endereco ? `<div class="space__map"><iframe title="Mapa da clínica" src="https://maps.google.com/maps?q=${encodeURIComponent([cfg.settings.endereco, cfg.settings.cidade].map(plain).filter(Boolean).join(', '))}&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ''}
+      ${safeUrl(cfg.settings.mapa) ? `<a class="link link--light" href="${esc(safeUrl(cfg.settings.mapa))}" target="_blank" rel="noopener" data-track="espaco_mapa">Como chegar</a>` : ''}
     </div>
   </div>
 </section>`;

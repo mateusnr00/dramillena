@@ -218,7 +218,7 @@
           { p: 'galeria.intro', l: 'Introdução', t: 'textarea' },
           { p: 'galeria.disclaimer', l: 'Aviso abaixo do caso', t: 'textarea' }
         ] },
-        { label: 'Casos', hint: 'O primeiro caso aparece no site. Só com consentimento da paciente.', list: 'galeria.items',
+        { label: 'Casos', hint: 'Os três primeiros aparecem na página inicial e todos na página da doutora. Só com consentimento da paciente.', list: 'galeria.items',
           itemLabel: function (it) { return it.titulo || 'Caso'; },
           blank: { before: '', after: '', titulo: '', categoria: '' },
           fields: [
@@ -247,9 +247,16 @@
       title: 'Depoimentos', desc: 'O que as pacientes dizem.', icon: 'quote', color: '#d4b88a',
       groups: [
         { label: 'Seção', fields: [{ p: 'depoimentos.ativo', l: 'Publicar depoimentos', t: 'bool', s: 'Ligue só com depoimentos reais e autorizados' }, { p: 'depoimentos.title', l: 'Título' }] },
-        { label: 'Depoimentos', list: 'depoimentos.items', itemLabel: function (it) { return it.nome; },
-          blank: { texto: '', nome: '', role: '' },
-          fields: [{ p: 'texto', l: 'Depoimento', t: 'textarea' }, { p: 'nome', l: 'Nome' }, { p: 'role', l: 'Detalhe', s: 'Ex.: Cliente desde 2023' }] }
+        { label: 'Depoimentos', hint: 'Use o print (WhatsApp, Google, Instagram) ou escreva o texto. Só depoimentos reais e autorizados.', list: 'depoimentos.items',
+          itemLabel: function (it, i) { return it.nome || (it.origem ? 'Print do ' + it.origem : 'Depoimento ' + ((i || 0) + 1)); },
+          blank: { imagem: '', origem: '', texto: '', nome: '', role: '' },
+          fields: [
+            { p: 'imagem', l: 'Print do depoimento', t: 'image' },
+            { p: 'origem', l: 'Origem', s: 'Ex.: WhatsApp, Google ou Instagram' },
+            { p: 'texto', l: 'Texto (se não tiver print)', t: 'textarea' },
+            { p: 'nome', l: 'Nome' },
+            { p: 'role', l: 'Detalhe', s: 'Ex.: Paciente desde 2023' }
+          ] }
       ]
     },
     metodo: {

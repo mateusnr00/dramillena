@@ -1,7 +1,7 @@
-import { DEFAULT_CONFIG } from '../../src/defaults.js';
+import { DEMO } from '../../src/defaults.js';
 import { json } from '../../src/http.js';
 
-// Conteúdo de exemplo, para o painel marcar o que ainda não foi substituído.
+// Conteúdo ainda demonstrativo, para o painel marcar o que falta substituir.
 export function onRequestGet() {
-  return json(DEFAULT_CONFIG);
+  return json(DEMO);
 }

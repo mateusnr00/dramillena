@@ -531,7 +531,7 @@
         if (cur === 2 && choice.time) {
           var day = slots.filter(function (d) { return d.date === choice.date; })[0];
           $('[data-summary]', booker).innerHTML = '<strong>' + longDate(choice.date, day.weekday) + ' às ' + choice.time + '</strong>' +
-            (choice.interesse && choice.interesse !== 'Ainda não sei' ? 'Avaliação para ' + choice.interesse : 'Avaliação gratuita');
+            (choice.interesse && choice.interesse !== 'Ainda não sei' ? 'Avaliação para ' + choice.interesse : 'Avaliação');
           show(3);
         }
       });

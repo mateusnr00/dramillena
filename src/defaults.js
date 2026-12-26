@@ -9,27 +9,28 @@
 export const DEFAULT_CONFIG = {
   settings: {
     nome: 'Dra. Millena Curty',
-    whatsapp: '5511999999999',
-    whatsappMsg: 'Olá, gostaria de agendar uma avaliação com a Dra. Millena',
+    whatsapp: '5511927939934',
+    whatsappMsg: 'Olá, gostaria de mais informações e agendar minha consulta.',
     instagram: 'dra.millenacurty',
-    email: 'contato@millenacurty.com.br',
+    email: '',
     cro: '',
-    cidade: 'São Paulo',
-    endereco: '',
-    horario: 'Segunda a sábado, com hora marcada',
-    mapa: '',
-    seoTitle: 'Dra. Millena Curty | Harmonização Facial em São Paulo',
-    seoDescription: 'A beleza da sua essência. Harmonização facial com a Dra. Millena Curty, em São Paulo: técnica, cuidado e respeito à sua individualidade.',
-    ogImage: '/img/millena.webp',
+    cidade: 'São Paulo, SP',
+    endereco: 'Rua Fidêncio Ramos, 100, 5º andar, Vila Olímpia',
+    cep: '04551-010',
+    horario: 'Com hora marcada',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Rua+Fid%C3%AAncio+Ramos%2C+100%2C+Vila+Ol%C3%ADmpia%2C+S%C3%A3o+Paulo+-+SP%2C+04551-010',
+    seoTitle: 'Harmonização Facial Natural em São Paulo | Dra. Millena Curty',
+    seoDescription: 'Harmonização facial natural em São Paulo com a Dra. Millena Curty, na Vila Olímpia. Avaliação individual e resultados sem exageros. Agende pelo WhatsApp.',
+    ogImage: '/img/capa.webp',
     pixelId: '',
     ga4Id: ''
   },
 
   hero: {
-    eyebrow: '',
+    eyebrow: 'Harmonização facial na Vila Olímpia, São Paulo',
     title: 'A beleza|da sua essência.',
     sub: 'Harmonização facial com técnica, cuidado e respeito à sua individualidade.',
-    foto: '/img/millena.webp',
+    foto: '/img/capa.webp',
     video: '',
     frase: 'Ninguém percebe o procedimento. Todo mundo percebe você.',
     ctaPrimary: 'Agendar avaliação',
@@ -46,9 +47,9 @@ export const DEFAULT_CONFIG = {
   },
 
   filosofia: {
-    title: 'Cada rosto|é único.',
-    lead: 'Nenhum rosto se repete. Por isso, nenhum plano se repete.',
-    texto: 'Antes de qualquer procedimento, existe uma leitura: das proporções, da estrutura óssea, da pele e de como o seu rosto se move quando você fala e sorri. O objetivo nunca é aproximar você de um padrão, e sim devolver equilíbrio ao que já é seu.'
+    title: 'Beleza com identidade.|Cuidado com intenção.',
+    lead: 'Uma harmonização facial bem feita não te transforma em outra pessoa. Apenas realça o que você já tem de mais bonito.',
+    texto: 'Sou completamente apaixonada por transformar autoestima. Vai muito além de um procedimento estético: é sobre realizar sonhos, entender inseguranças, expectativas e histórias. E não tem nada melhor do que a gente se olhar no espelho e amar aquilo que vê.'
   },
 
   explorer: {
@@ -72,10 +73,10 @@ export const DEFAULT_CONFIG = {
   },
 
   espaco: {
-    title: 'O consultório',
-    texto: 'Um consultório pensado para a calma: atendimento com hora marcada, uma paciente por vez e tempo para conversar antes de qualquer decisão.',
-    itens: ['Uma paciente por horário', 'Privacidade do início ao fim', 'Retorno incluso para acompanhar o resultado', 'São Paulo, SP'],
-    fotos: []
+    title: 'Clínica na|Vila Olímpia.',
+    texto: 'Atendimento com hora marcada, em um espaço pensado para você se sentir em casa: tempo para conversar, escutar o que você deseja e planejar com calma.',
+    itens: ['Rua Fidêncio Ramos, 100, 5º andar', 'Vila Olímpia, São Paulo, SP', 'CEP 04551-010'],
+    fotos: [{ src: '/img/clinica.webp' }]
   },
 
   millena: {
@@ -83,9 +84,9 @@ export const DEFAULT_CONFIG = {
     foto: '/img/millena.webp',
     badge: 'Cirurgiã-dentista',
     title: 'Dra. Millena Curty',
-    resumo: 'Dedicada à harmonização facial, com um olhar que parte da anatomia e respeita a identidade de cada paciente.',
-    bio1: 'Meu trabalho tem um único propósito: fazer você se olhar no espelho e reconhecer a si mesma. Só que com um brilho a mais.',
-    bio2: '"O melhor procedimento é aquele que ninguém percebe, mas todos sentem. Harmonização não é mudar quem você é, é devolver a você o que o tempo, o cansaço ou a genética te tiraram."',
+    resumo: 'Harmonização facial com naturalidade, elegância e respeito à beleza de cada paciente.',
+    bio1: 'Sou completamente apaixonada por transformar autoestima. Sempre falo que vai muito além de um procedimento estético: é sobre realizar sonhos, entender inseguranças, expectativas e histórias.',
+    bio2: 'Acredito que uma harmonização facial bem feita não te transforma em outra pessoa, apenas realça o que você já tem de mais bonito. Esse é o meu propósito: naturalidade, sempre respeitando a beleza e a individualidade de cada paciente.',
     credentials: [
       'Especialista em Harmonização Orofacial',
       '7 anos de atuação em harmonização facial',
@@ -120,12 +121,17 @@ export const DEFAULT_CONFIG = {
   galeria: {
     eyebrow: 'Resultados',
     ativo: true,
-    title: 'Antes e depois',
-    intro: 'Arraste a linha sobre a foto para comparar. Mudanças sutis, que respeitam os traços de cada paciente.',
+    title: 'Resultados que valorizam|sua essência.',
+    intro: 'Realçar a sua beleza sem te transformar em outra pessoa, sem exageros, com naturalidade. Arraste a linha sobre a foto para comparar.',
     disclaimer: 'Resultados variam de pessoa para pessoa e dependem de avaliação individual.',
     cta: 'Quero conversar sobre o meu caso',
     items: [
-      { before: '/img/antes1.webp', after: '/img/depois1.webp', titulo: 'Harmonização global', categoria: 'Harmonização' }
+      { before: '/img/caso1-antes.webp', after: '/img/caso1-depois.webp', titulo: '', categoria: '' },
+      { before: '/img/caso2-antes.webp', after: '/img/caso2-depois.webp', titulo: '', categoria: '' },
+      { before: '/img/caso3-antes.webp', after: '/img/caso3-depois.webp', titulo: '', categoria: '' },
+      { before: '/img/caso4-antes.webp', after: '/img/caso4-depois.webp', titulo: '', categoria: '' },
+      { before: '/img/caso5-antes.webp', after: '/img/caso5-depois.webp', titulo: '', categoria: '' },
+      { before: '/img/caso6-antes.webp', after: '/img/caso6-depois.webp', titulo: '', categoria: '' }
     ]
   },
 
@@ -146,16 +152,16 @@ export const DEFAULT_CONFIG = {
 
   depoimentos: {
     eyebrow: 'Depoimentos',
-    ativo: false,
-    title: 'Em palavras das pacientes',
+    ativo: true,
+    title: 'O que dizem as pacientes',
     cta: 'Quero minha história',
     items: [
-      { texto: 'Saí me sentindo eu mesma, só que descansada. Ninguém percebe que fiz algo, mas todos notam que estou diferente.', nome: 'Ana Beatriz', role: 'Cliente desde 2023' },
-      { texto: 'Mão delicada, olhar de artista. Ela tem essa rara capacidade de enxergar o que você ainda não enxergou em si.', nome: 'Carolina M.', role: 'Cliente desde 2022' },
-      { texto: 'Já tinha feito harmonização antes e não gostei. Aqui foi outra experiência: desde o atendimento até o resultado.', nome: 'Juliana R.', role: 'Cliente desde 2024' },
-      { texto: "Tenho medo até de mostrar o antes. A diferença é enorme, mas ninguém consegue dizer o que mudou. Meu marido só falou que eu estava 'brilhando'.", nome: 'Fernanda P.', role: 'Cliente desde 2024' },
-      { texto: 'Passei anos comparando clínicas e adiando. Se soubesse que ia ser essa experiência, tinha ido muito antes. Sem exagero: mudou meu jeito de me olhar no espelho.', nome: 'Marina C.', role: 'Cliente desde 2023' },
-      { texto: 'O atendimento da Millena é uma consulta com uma amiga que entende do assunto. Ela explica tudo, escuta tudo, e só faz o que faz sentido. Zero venda forçada.', nome: 'Beatriz L.', role: 'Cliente desde 2022' }
+      { imagem: '/img/depoimento1.webp', origem: 'WhatsApp', texto: '', nome: '', role: '' },
+      { imagem: '/img/depoimento2.webp', origem: 'Google', texto: '', nome: '', role: '' },
+      { imagem: '/img/depoimento3.webp', origem: 'WhatsApp', texto: '', nome: '', role: '' },
+      { imagem: '/img/depoimento4.webp', origem: 'Google', texto: '', nome: '', role: '' },
+      { imagem: '/img/depoimento5.webp', origem: 'WhatsApp', texto: '', nome: '', role: '' },
+      { imagem: '/img/depoimento6.webp', origem: 'Instagram', texto: '', nome: '', role: '' }
     ]
   },
 
@@ -164,21 +170,25 @@ export const DEFAULT_CONFIG = {
     title: 'Do primeiro olá ao resultado.',
     steps: [
       { title: 'Conversa', desc: 'Você chama no WhatsApp e encontramos o melhor horário para a sua avaliação.' },
-      { title: 'Avaliação gratuita', desc: 'Análise completa do rosto, escuta atenta e um plano feito só para você. Sem compromisso.' },
-      { title: 'Procedimento', desc: 'Técnica refinada, produtos de primeira linha e todo o tempo que o seu rosto merece.' },
-      { title: 'Acompanhamento', desc: 'Retorno incluso para avaliar o resultado e ajustar o que for preciso.' }
+      { title: 'Avaliação', desc: 'Conversamos sobre o que te incomoda, o que você deseja e o que é indicado para o seu rosto. Não existe protocolo igual para todas.' },
+      { title: 'Procedimento', desc: 'Feito com anestesia, no ritmo que o seu rosto pede, e pode ser planejado por etapas.' },
+      { title: 'Acompanhamento', desc: 'Acompanho a sua evolução e, quando indicado, agendamos um retorno para avaliar o resultado.' }
     ]
   },
 
   faq: {
     eyebrow: 'Dúvidas frequentes',
-    title: 'Perguntas frequentes',
+    title: 'Suas dúvidas, com carinho.',
     items: [
-      { q: 'A avaliação é mesmo gratuita?', a: 'Sim. Na avaliação a Dra. Millena analisa o seu rosto, entende o que você deseja e monta um plano personalizado. Você decide com calma, sem compromisso.' },
-      { q: 'O resultado fica natural?', a: 'Esse é o princípio de todo o trabalho. A ideia é realçar os seus traços, não transformar. As pessoas notam que você está bem, sem saber exatamente o porquê.' },
-      { q: 'Dói?', a: 'Usamos anestésico tópico e, quando indicado, anestesia local. A maioria das pacientes descreve apenas um leve desconforto.' },
-      { q: 'Quanto tempo dura?', a: 'Depende do procedimento. Preenchimentos costumam durar de 12 a 18 meses, toxina botulínica de 4 a 6 meses e bioestimuladores até 2 anos.' },
-      { q: 'Posso voltar à rotina no mesmo dia?', a: 'Na maioria dos casos, sim. Você recebe todas as orientações de cuidados antes de sair do consultório.' }
+      { q: 'Tenho medo de ficar artificial. Como funciona a avaliação?', a: 'Esse é um cuidado muito importante para mim. Na consulta, conversamos sobre o que te incomoda, o que você deseja melhorar e o que realmente é indicado para o seu rosto. Não existe um protocolo igual para todas as pessoas.' },
+      { q: 'Preciso fazer todos os procedimentos de uma vez?', a: 'Não. O planejamento pode ser realizado por etapas, conforme a avaliação, suas necessidades e as indicações clínicas.' },
+      { q: 'Quanto tempo dura o resultado?', a: 'Depende do procedimento, do produto utilizado e das características de cada pessoa. Durante a consulta, explico as expectativas realistas, a duração estimada e os cuidados necessários.' },
+      { q: 'Tenho medo de sentir dor. Os procedimentos doem?', a: 'Os procedimentos são realizados com anestesia, para minimizar qualquer desconforto.' },
+      { q: 'Posso voltar à minha rotina logo depois?', a: 'Na maioria dos casos, sim. Alguns procedimentos podem causar leve inchaço, vermelhidão ou pequenos hematomas nos primeiros dias, que costumam ser passageiros. Você recebe todas as orientações para conciliar o tratamento com a sua agenda.' },
+      { q: 'Quais cuidados devo ter após o procedimento?', a: 'Os cuidados variam conforme o procedimento realizado. Ao final do atendimento, você recebe orientações personalizadas, como evitar atividade física intensa, exposição ao sol ou calor excessivo por um período, para garantir a melhor recuperação e resultado.' },
+      { q: 'Existe alguma contraindicação?', a: 'Sim. Algumas condições de saúde, uso de determinados medicamentos, gestação e amamentação podem contraindicar certos procedimentos. Por isso, a avaliação completa do seu histórico é feita antes de qualquer indicação.' },
+      { q: 'Tenho acompanhamento depois do procedimento?', a: 'Sim. Acompanho a sua evolução após o atendimento e fico à disposição para tirar dúvidas. Quando indicado, agendamos um retorno para avaliar o resultado e fazer eventuais ajustes.' },
+      { q: 'Onde fica a clínica e como faço para agendar?', a: 'A clínica fica na Rua Fidêncio Ramos, 100, 5º andar, Vila Olímpia, São Paulo. Para agendar, fale com a equipe pelo WhatsApp: você recebe as informações de disponibilidade e as orientações para confirmar sua consulta.' }
     ]
   },
 
@@ -189,7 +199,7 @@ export const DEFAULT_CONFIG = {
     cta: 'Agendar pelo WhatsApp',
     waTitle: 'Falar no WhatsApp',
     waSub: 'resposta em até 1 hora',
-    formTitle: 'Reserve sua avaliação gratuita',
+    formTitle: 'Reserve sua avaliação',
     formSub: 'Seus dados ficam só com a nossa equipe.',
     submit: 'Quero conversar com a Millena',
     legal: 'Ao enviar, você concorda em receber contato pelo WhatsApp. Seus dados são confidenciais.'
@@ -198,6 +208,13 @@ export const DEFAULT_CONFIG = {
   footer: {
     tag: 'Harmonização facial e estética avançada. Cirurgiã-dentista especialista em Harmonização Orofacial.'
   }
+};
+
+// O que ainda é demonstrativo: o painel marca como "Exemplo" e o site não
+// publica como fato enquanto não for substituído pelo conteúdo real.
+export const DEMO = {
+  millena: { credentials: structuredClone(DEFAULT_CONFIG.millena.credentials) },
+  hero: { trust: structuredClone(DEFAULT_CONFIG.hero.trust) }
 };
 
 function isPlainObject(v) {
