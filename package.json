@@ -6,7 +6,8 @@
   "description": "Site e painel da Dra. Millena Curty (Vercel + Postgres + Blob, ou Cloudflare Pages + D1 + R2)",
   "scripts": {
     "dev": "wrangler pages dev public --d1 DB --r2 MEDIA --compatibility-date=2025-09-01 --port 8788",
-    "deploy": "wrangler pages deploy public --project-name millena-curty"
+    "deploy": "wrangler pages deploy public --project-name millena-curty",
+    "deploy:cf": "node scripts/build-worker.mjs && wrangler deploy -c worker/wrangler.toml"
   },
   "devDependencies": {
     "wrangler": "^4.40.0"

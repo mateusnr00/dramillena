@@ -9,9 +9,10 @@ Depois de cada mudança:
 1. Rode o site localmente (`npm run dev`) e confira no navegador (desktop e celular).
 2. Faça commit e `git push` na branch de trabalho.
 3. Publique:
-   - **Produção (Vercel, projeto `millena-curty`)**: o site está em https://millena-curty.vercel.app. Cada push gera uma prévia automática na Vercel. Para produção, crie um deployment com `target: production` a partir do commit (ferramenta `create_deployment` da Vercel) e confira as páginas e o `/api/me`.
-   - Na Vercel, o banco é Postgres (`DATABASE_URL`, Neon ligado em Storage) e as fotos ficam no Vercel Blob. As fotos do site estão em `img/` no Blob e são copiadas no build por `scripts/build-img.mjs`.
-   - A versão Cloudflare (`functions/`, D1 e R2) continua funcionando: `api/router.js` só reaproveita as mesmas funções.
+   - **Produção (Cloudflare Worker `millena-curty`)**: `npm run deploy:cf` gera `worker/static.js` com os arquivos de `public/` e publica o Worker (`worker/wrangler.toml`), com o banco D1 `millena-curty` (binding `DB`). Endereço: https://millena-curty.neusania96.workers.dev (e o domínio próprio, quando ligado). Precisa de `CLOUDFLARE_API_TOKEN` (aqui o proxy injeta o token; passe qualquer valor) e `CLOUDFLARE_ACCOUNT_ID=359b0dff54bdd39b600f7337c1f679f4`. Depois confira as páginas e o `/api/me`.
+   - Não use `wrangler pages deploy` aqui: o upload das Pages é recusado por causa do proxy. O Worker embute os arquivos e não tem esse problema.
+   - Segredos do Worker: `AUTH_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` (com `wrangler secret`). Fotos e vídeos do painel usam o R2 (binding `MEDIA`), que precisa ser ativado na conta.
+   - As rotas ficam em `src/routes.js`, compartilhadas pelo Worker, pela Vercel (`api/router.js`, Postgres e Blob) e pelas Pages (`functions/`).
 4. Envie o link para o dono junto com o resumo do que mudou.
 
 ## Design
