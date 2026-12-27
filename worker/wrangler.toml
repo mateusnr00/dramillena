@@ -1,0 +1,15 @@
+# Worker da Cloudflare com o site inteiro. Publicar com: npm run deploy:cf
+name = "millena-curty"
+main = "index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "millena-curty"
+database_id = "a9df1349-44b9-4c6b-819b-a8bb2f670db8"
+
+# Fotos e vídeos enviados pelo painel. Descomente depois de ativar o R2 na conta:
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "millena-curty-media"
